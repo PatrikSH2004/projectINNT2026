@@ -15,6 +15,8 @@ import ContractorsScreen from './screens/ContractorsScreen';
 import AccountingScreen from './screens/AccountingScreen';
 import DocumentsScreen from './screens/DocumentsScreen';
 import RoomBookingsScreen from './screens/RoomBookingsScreen';
+import MaintenanceRequestsScreen from './screens/MaintenanceRequestsScreen';
+import VotingScreen from './screens/VotingScreen';
 import AnnouncementsScreen, {
   initialAnnouncements,
 } from './screens/AnnouncementsScreen';
@@ -35,6 +37,8 @@ export default function App() {
     board: initialEnabledFeatures,
   });
   const [announcements, setAnnouncements] = useState(initialAnnouncements);
+  const [maintenanceRequests, setMaintenanceRequests] = useState([]);
+  const [ballots, setBallots] = useState({});
   const drawerProgress = useRef(new Animated.Value(0)).current;
   const { width: screenWidth } = useWindowDimensions();
   const drawerWidth = Math.min(screenWidth * 0.84, 340);
@@ -118,6 +122,14 @@ export default function App() {
   const addAnnouncement = (announcement) => {
     setAnnouncements((current) => [announcement, ...current]);
   };
+  const addMaintenanceRequest = (request) => {
+    setMaintenanceRequests((current) => [request, ...current]);
+  };
+  const castVote = (proposalId, choice) => {
+    setBallots((current) =>
+      current[proposalId] ? current : { ...current, [proposalId]: choice },
+    );
+  };
   const screenProps = { onOpenMenu: () => setDrawerVisible(true) };
 
   if (!userRole) {
@@ -135,6 +147,16 @@ export default function App() {
         <AccountingScreen {...screenProps} />
       )}
       {activeScreen === 'roomBookings' && <RoomBookingsScreen {...screenProps} />}
+      {activeScreen === 'maintenance' && (
+        <MaintenanceRequestsScreen
+          {...screenProps}
+          requests={maintenanceRequests}
+          onSubmitRequest={addMaintenanceRequest}
+        />
+      )}
+      {activeScreen === 'voting' && (
+        <VotingScreen {...screenProps} ballots={ballots} onCastVote={castVote} />
+      )}
       {activeScreen === 'announcements' && (
         <AnnouncementsScreen
           {...screenProps}

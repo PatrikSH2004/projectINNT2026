@@ -43,6 +43,20 @@ export const navigationFeatures = [
     roles: ['tenant', 'board'],
   },
   {
+    id: 'maintenance',
+    label: 'Fejlmeldinger',
+    icon: '⚒',
+    description: 'Send billeder og beskeder til viceværten',
+    roles: ['tenant', 'board'],
+  },
+  {
+    id: 'voting',
+    label: 'Generalforsamlinger',
+    icon: '✓',
+    description: 'Se forslag og afgiv din stemme',
+    roles: ['tenant', 'board'],
+  },
+  {
     id: 'announcements',
     label: 'Opslagstavle',
     icon: '▤',
