@@ -1,8 +1,8 @@
 # MinAndel
 
-MinAndel is a modular mobile app for Danish housing associations. The prototype starts with a role picker for residents and board/caretaker users. Residents see resident-focused modules; board/caretaker users have access to the full feature set, including accounting. The slide-in menu includes a monthly calendar, document archive, contact list, directory of example tradespeople, accounting, party-room bookings, maintenance reports for the caretaker, general-meeting votes, and a community notice board. Users can choose which of their available modules appear in the sidebar.
+MinAndel er en modulopbygget mobilapp til danske boligforeninger. Prototypen starter med en rollevælger for beboere samt bestyrelsesmedlemmer/viceværter. Beboere ser moduler målrettet beboere, mens bestyrelsesmedlemmer og viceværter har adgang til hele funktionaliteten, herunder økonomi. Sidemenuen indeholder en månedskalender, dokumentarkiv, kontaktliste, katalog med eksempler på håndværkere, økonomi, booking af fælleshus, fejlmeldinger til viceværten, afstemninger til generalforsamlinger og opslagstavle. Brugere kan vælge, hvilke af de tilgængelige moduler, der skal vises i sidemenuen.
 
-## Run the app
+## Kør appen
 
 ```powershell
 cd INNTproject
@@ -10,4 +10,8 @@ npm install
 npm start
 ```
 
-Role selection is a UI prototype, not secure authentication; it has no accounts, passwords, or server-side access control. The calendar, documents, contacts, tradespeople, accounting, notice board, and general-meeting ballots use example content. New notice-board posts, maintenance reports, votes, sidebar choices, and bookkeeping entries are held in memory while the app is open, and are lost when it restarts. Maintenance reports can include up to three selected photos, but are not sent to the caretaker. Party-room availability and bookings are demonstrations; they are not saved or sent to an association. Feature selection is free in this prototype; authentication, persistence, association-specific data, verified approvals, accounting records, voting services, maintenance-report delivery, and booking services can be connected as the app develops.
+Valg af rolle er kun en UI-prototype og ikke sikker autentifikation. Der findes ingen brugerkonti, adgangskoder eller serverbaseret adgangskontrol. Kalenderen, dokumenterne, kontakterne, håndværkerne, økonomien, opslagstavlen og afstemningerne til generalforsamlinger bruger eksempeldata.
+
+Nye opslag, fejlmeldinger, afstemninger, sidemenuvalg og regnskabsposter gemmes kun i hukommelsen, mens appen er åben, og mistes, når den genstartes. Fejlmeldinger kan indeholde op til tre valgte billeder, men bliver ikke sendt til viceværten.
+
+Tilgængelighed og booking af fælleslokaler er demonstrationer og gemmes ikke eller sendes ikke til en boligforening. Alle funktioner er frit tilgængelige i denne prototype. Når appen udvikles videre, kan der tilføjes autentifikation, permanent datalagring, foreningsspecifikke data, godkendelser, regnskab, digitale afstemninger, levering af fejlmeldinger og bookingtjenester.
